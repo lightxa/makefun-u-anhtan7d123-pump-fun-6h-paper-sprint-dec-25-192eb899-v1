@@ -386,3 +386,15 @@ def on_batch(state, batch):
 
 if __name__ == "__main__":
     makefun_bot.run(on_batch)
+
+
+# Qualification pacing guard notes
+# Entry is taken only on an organic crossing, meaning price action itself
+# has to move through the trigger rather than the strategy forcing a fill
+# to manufacture activity. Once a position is open the exit is a full exit,
+# so no residual stub is left behind to blur whether a round trip really
+# finished. A drawdown halt stops new entries when losses reach the guard
+# level, protecting the paper sprint from chasing a bad sequence. Round
+# trips are paced as distinct events, with separation between a completed
+# exit and any later entry, so qualification reflects separate decisions
+# instead of one burst counted many times.
